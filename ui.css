@@ -52,25 +52,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-lg);
-}
-
-.header-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-}
-
-.header-title {
-  font-size: var(--font-size-lg);
-  font-weight: 600;
-  color: var(--color-text);
-}
-
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
