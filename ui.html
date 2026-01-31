@@ -1,0 +1,1130 @@
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<title>Font Variable</title>
+<style>
+  /* Styles are injected from ui.css during build */
+</style>
+
+<div class="header">
+  <img src="favicon.svg" alt="Font Variable" class="header-icon" />
+  <span class="header-title">Font Variable</span>
+</div>
+
+<div class="section">
+  <div class="section-title"><span>System Mode</span></div>
+  <div class="description">Choose between a standard text scale or a heading system.</div>
+  <div class="toggle" id="systemModeToggle">
+    <div class="toggle-thumb"></div>
+    <label class="toggle-option active" data-value="text">
+      <input type="radio" name="systemMode" value="text" checked />
+      Text System
+    </label>
+    <label class="toggle-option" data-value="headings">
+      <input type="radio" name="systemMode" value="headings" />
+      Headings
+    </label>
+  </div>
+</div>
+
+<div class="section">
+  <div class="stack">
+    <label for="rootFolder">Root folder name</label>
+    <div class="description">The name of the root frame containing your font system.</div>
+    <input id="rootFolder" type="text" value="Text" />
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>Font</span>
+    <span class="muted">Base size (Regular)</span>
+  </div>
+  <div class="description">Choose the font family and the base size for 'Regular' text.</div>
+  <div class="row">
+    <div class="font-selector-container">
+      <div class="font-input-wrapper" id="fontInputWrapper">
+        <span id="selectedFontChip" class="font-chip hidden">
+          <span class="chip-text">Inter</span>
+          <button class="chip-remove" tabindex="-1">×</button>
+        </span>
+        <input id="fontFamilyInput" type="text" placeholder="Search font..." autocomplete="off" />
+      </div>
+      <ul id="fontDropdown" class="font-dropdown"></ul>
+      <input id="fontFamily" type="hidden" value="Inter" />
+    </div>
+    <input id="baseSize" type="number" value="16" min="1" placeholder="16" />
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>Font sizes</span>
+    <label class="pill select-all" id="sizeSelectAllPill">
+      <input id="sizeSelectAll" type="checkbox" />
+      Select all
+    </label>
+  </div>
+  <div class="description">Select which size variations to generate.</div>
+  <div class="grid" id="sizePillsContainer">
+    <!-- Generated via JS -->
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>Sizes</span>
+    <div class="toggle" id="modeToggle">
+      <div class="toggle-thumb"></div>
+      <label class="toggle-option active"><input type="radio" name="mode" value="auto" checked />AUTO</label>
+      <label class="toggle-option"><input type="radio" name="mode" value="manual" />MANUAL</label>
+    </div>
+  </div>
+  <div class="description">Let the plugin calculate sizes or define them manually.</div>
+  <div class="stack">
+    <div class="grid" id="manualOverrides">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>Font weight</span>
+    <button id="detectWeightsBtn" class="detect-pill" style="margin-left: auto;">Detect Weights</button>
+    <label class="pill select-all" id="weightSelectAllPill">
+      <input id="weightSelectAll" type="checkbox" />
+      Select all
+    </label>
+  </div>
+  <div class="description">Select the font weights to include.</div>
+  <div class="grid">
+    <label class="pill hidden" data-weight="Thin"><input type="checkbox" name="weight" value="Thin" />Thin</label>
+    <label class="pill"><input type="checkbox" name="weight" value="Light" />Light</label>
+    <label class="pill active"><input type="checkbox" name="weight" value="Regular" checked />Regular</label>
+    <label class="pill"><input type="checkbox" name="weight" value="Medium" />Medium</label>
+    <label class="pill"><input type="checkbox" name="weight" value="SemiBold" />Semi Bold</label>
+    <label class="pill"><input type="checkbox" name="weight" value="Bold" />Bold</label>
+    <label class="pill hidden" data-weight="ExtraBold"><input type="checkbox" name="weight" value="ExtraBold" />Extra Bold</label>
+    <label class="pill hidden" data-weight="Black"><input type="checkbox" name="weight" value="Black" />Black</label>
+  </div>
+</div>
+
+<div class="section">
+  <div class="description">Set global line height and letter spacing (or use 'Auto').</div>
+  <div class="grid grid-2">
+    <div class="stack">
+      <label for="lineHeight">Line height</label>
+      <input id="lineHeight" type="text" value="Auto" placeholder="Auto" />
+    </div>
+    <div class="stack">
+      <label for="letterSpacing">Letter spacing</label>
+      <input id="letterSpacing" type="text" value="Auto" placeholder="Auto" />
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <details id="advanced">
+    <summary>Advanced</summary>
+    <div class="details-content">
+      <div class="stack">
+        <label>VARIABLE MODE</label>
+        <div class="toggle" id="variableMethodToggle" style="width: fit-content">
+          <div class="toggle-thumb"></div>
+          <label class="toggle-option active" data-value="new">
+            <input type="radio" name="variableMethod" value="new" checked />
+            New
+          </label>
+          <label class="toggle-option" data-value="existing">
+            <input type="radio" name="variableMethod" value="existing" />
+            Existing
+          </label>
+        </div>
+      </div>
+
+      <div class="stack" style="margin-top: 10px">
+        <label for="variableCollection">Variable collection</label>
+        <input id="variableCollection" type="text" list="collectionOptions" value="Typography" />
+        <datalist id="collectionOptions"></datalist>
+      </div>
+      
+      <div class="dynamic-content" id="existingModeWrapper">
+        <div class="stack">
+          <div class="row" style="margin-top: 10px; height: 36px; display: grid; grid-template-columns: 1fr; gap: 8px;">
+            <div style="display: flex; justify-content: flex-start;">
+              <button class="detect-pill" id="detectSizeVariables">Detect Size Variables</button>
+            </div>
+          </div>
+          
+          <div class="dynamic-content" id="detectedVariablesWrapper">
+            <div id="sizeVariableSection" class="stack" style="margin-top: 10px">
+              <div class="mini-title">Detected size variables</div>
+              <div id="sizeVariableList" class="stack"></div>
+              <div class="stack" style="margin-top: 10px">
+                <div class="description">Bind generated styles to Figma variables.</div>
+                <input id="bindVariables" type="checkbox" class="hidden" />
+                <button id="bindVariablesButton" class="primary">Bind to variables</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="footer">
+  <button id="cancel" class="secondary">Cancel</button>
+  <button id="generate" class="primary">Generate</button>
+</div>
+
+<script>
+  if (window.parent === window) {
+    console.log('%c Running in Browser Mode ', 'background: #222; color: #bada55');
+    window.parent = {
+      postMessage: (msg, origin) => {
+        console.log('%c Mock postMessage: ', 'color: #00bcd4', msg);
+        if (msg.pluginMessage.type === 'generate') {
+          console.log('Mocking generate success...');
+          setTimeout(() => {
+            window.onmessage({
+              data: {
+                pluginMessage: { type: 'generate-complete' }
+              }
+            });
+          }, 1000);
+        }
+      }
+    };
+  }
+
+  const textSizes = ['xLarge', 'Large', 'Medium', 'Regular', 'Small', 'xSmall']
+  const headingSizes = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6']
+  
+  const textRatios = {
+    xLarge: 2,
+    Large: 1.5,
+    Medium: 1.25,
+    Regular: 1,
+    Small: 0.875,
+    xSmall: 0.75
+  }
+  
+  const headingRatios = {
+    H1: 3,
+    H2: 2.25,
+    H3: 1.75,
+    H4: 1.375,
+    H5: 1.125,
+    H6: 1
+  }
+
+  let currentSizeOrder = textSizes
+  let currentSizeRatios = textRatios
+
+  const pillToggle = (pill, checked) => {
+    pill.classList.toggle('active', checked)
+  }
+
+  const renderSizePills = () => {
+    const container = document.getElementById('sizePillsContainer')
+    container.innerHTML = ''
+    currentSizeOrder.forEach(size => {
+      const label = document.createElement('label')
+      label.className = 'pill active'
+      label.dataset.size = size
+      
+      const input = document.createElement('input')
+      input.type = 'checkbox'
+      input.name = 'sizeGroup'
+      input.value = size
+      input.checked = true
+      
+      const spanText = document.createElement('span')
+      spanText.textContent = size
+      
+      const spanValue = document.createElement('span')
+      spanValue.className = 'pill-value'
+      
+      label.appendChild(input)
+      label.appendChild(spanText)
+      label.appendChild(spanValue)
+      
+      input.addEventListener('change', () => {
+        pillToggle(label, input.checked)
+        updateSelectAllAccent('sizeGroup', document.getElementById('sizeSelectAll'), document.getElementById('sizeSelectAllPill'))
+      })
+      
+      container.appendChild(label)
+    })
+    // Re-bind select all logic
+    bindPillGroup('sizeGroup', 'sizeSelectAll', 'sizeSelectAllPill')
+  }
+
+  const renderManualOverrides = () => {
+    const container = document.getElementById('manualOverrides')
+    container.innerHTML = ''
+    currentSizeOrder.forEach(size => {
+      const input = document.createElement('input')
+      input.id = `manual-${size}`
+      input.type = 'number'
+      input.placeholder = size
+      container.appendChild(input)
+    })
+    // Re-apply mode state (disabled if auto)
+    setMode()
+  }
+
+  const updateSystemMode = () => {
+    const mode = document.querySelector('input[name="systemMode"]:checked').value
+    const rootInput = document.getElementById('rootFolder')
+    const toggle = document.getElementById('systemModeToggle')
+    
+    // Update Toggle UI
+    toggle.classList.toggle('headings', mode === 'headings')
+    Array.from(toggle.querySelectorAll('.toggle-option')).forEach((label) => {
+      const input = label.querySelector('input')
+      label.classList.toggle('active', input.checked)
+    })
+    updateToggleThumb(toggle)
+    
+    if (mode === 'headings') {
+      currentSizeOrder = headingSizes
+      currentSizeRatios = headingRatios
+      rootInput.value = 'Headings'
+    } else {
+      currentSizeOrder = textSizes
+      currentSizeRatios = textRatios
+      rootInput.value = 'Text'
+    }
+    
+    renderSizePills()
+    renderManualOverrides()
+    updateSizeDisplay()
+    
+    // Reset manual overrides values
+    currentSizeOrder.forEach(size => {
+      const input = document.getElementById(`manual-${size}`)
+      if (input) input.value = ''
+    })
+  }
+
+  // Hook up system mode toggle
+  document.querySelectorAll('input[name="systemMode"]').forEach(input => {
+    input.addEventListener('change', updateSystemMode)
+  })
+
+  const setAccentGroup = (groupName, accent) => {
+    const items = Array.from(document.querySelectorAll(`input[name="${groupName}"]`))
+    items.forEach((item) => {
+      const pill = item.closest('.pill')
+      pill.classList.toggle('accent', accent && item.checked)
+    })
+  }
+
+  const updateSelectAllAccent = (groupName, selectAllEl, pillEl) => {
+    pillToggle(pillEl, selectAllEl.checked)
+    setAccentGroup(groupName, selectAllEl.checked)
+    
+    // Update text based on state
+    const items = Array.from(document.querySelectorAll(`input[name="${groupName}"]`))
+    const allChecked = items.every((el) => el.checked)
+    
+    // Find text node to update (ignoring the input element)
+    const textNode = Array.from(pillEl.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0)
+    if (textNode) {
+      textNode.textContent = allChecked ? ' Unselect all' : ' Select all'
+    }
+  }
+
+  const initializeSelectAll = (groupName, selectAllEl, pillEl) => {
+    const items = Array.from(document.querySelectorAll(`input[name="${groupName}"]`))
+    const allChecked = items.every((el) => el.checked)
+    if (allChecked) {
+      selectAllEl.checked = true
+    }
+    updateSelectAllAccent(groupName, selectAllEl, pillEl)
+  }
+
+  const bindPillGroup = (groupName, selectAllId, selectAllPillId) => {
+    const selectAll = document.getElementById(selectAllId)
+    const selectAllPill = document.getElementById(selectAllPillId)
+    const items = Array.from(document.querySelectorAll(`input[name="${groupName}"]`))
+
+    items.forEach((item) => {
+      pillToggle(item.closest('.pill'), item.checked)
+      item.addEventListener('change', () => {
+        pillToggle(item.closest('.pill'), item.checked)
+        
+        // If any item is unchecked, uncheck selectAll
+        // If all items are checked, check selectAll
+        const allChecked = items.every(i => i.checked)
+        selectAll.checked = allChecked
+        
+        updateSelectAllAccent(groupName, selectAll, selectAllPill)
+      })
+    })
+
+    selectAll.addEventListener('change', () => {
+      const isChecked = selectAll.checked
+      items.forEach((item) => {
+        item.checked = isChecked
+        pillToggle(item.closest('.pill'), item.checked)
+      })
+      updateSelectAllAccent(groupName, selectAll, selectAllPill)
+    })
+
+    initializeSelectAll(groupName, selectAll, selectAllPill)
+  }
+
+  /* Dropdown Logic */
+  const fontDropdown = document.getElementById('fontDropdown')
+  const fontInputWrapper = document.getElementById('fontInputWrapper')
+  
+  const showDropdown = () => {
+    fontDropdown.classList.add('visible')
+  }
+  
+  const hideDropdown = () => {
+    fontDropdown.classList.remove('visible')
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!fontInputWrapper.contains(e.target) && !fontDropdown.contains(e.target)) {
+      hideDropdown()
+    }
+  })
+  
+  // Also hook into existing font input logic...
+  const fontFamilyInput = document.getElementById('fontFamilyInput')
+  fontFamilyInput.addEventListener('focus', showDropdown)
+  fontFamilyInput.addEventListener('input', showDropdown)
+
+  const manualOverrides = document.getElementById('manualOverrides')
+  const status = document.getElementById('status')
+  const modeToggle = document.getElementById('modeToggle')
+  const baseSizeInput = document.getElementById('baseSize')
+  const bindVariablesInput = document.getElementById('bindVariables')
+  const bindVariablesButton = document.getElementById('bindVariablesButton')
+  const detectSizeButton = document.getElementById('detectSizeVariables')
+  const detectWeightsButton = document.getElementById('detectWeightsBtn')
+  const sizeVariableSection = document.getElementById('sizeVariableSection')
+  const sizeVariableList = document.getElementById('sizeVariableList')
+  const weightInputs = Array.from(document.querySelectorAll('input[name="weight"]'))
+  const defaultWeightState = weightInputs.map((input) => input.checked)
+  const optionalWeightPills = Array.from(document.querySelectorAll('[data-weight]'))
+  let sizeVariableSelections = {}
+  let sizeVariablesActive = false
+  let weightsDetected = false
+
+  const getBaseSize = () => {
+    const value = parseFloat(baseSizeInput.value)
+    return Number.isFinite(value) && value > 0 ? value : 16
+  }
+
+  const computeSize = (size) => Math.round(getBaseSize() * currentSizeRatios[size])
+
+  const updateSizeDisplay = () => {
+    document.querySelectorAll('[data-size]').forEach((pill) => {
+      const size = pill.getAttribute('data-size')
+      const value = computeSize(size)
+      const valueEl = pill.querySelector('.pill-value')
+      valueEl.textContent = value ? `${value}` : ''
+    })
+
+    currentSizeOrder.forEach((size) => {
+      const input = document.getElementById(`manual-${size}`)
+      input.placeholder = `${size} ${computeSize(size)}`
+    })
+  }
+
+  const setMode = () => {
+    const mode = document.querySelector('input[name="mode"]:checked').value
+    const manualEnabled = mode === 'manual'
+    manualOverrides.classList.toggle('disabled', !manualEnabled)
+    manualOverrides.classList.toggle('hidden', !manualEnabled)
+    Array.from(manualOverrides.querySelectorAll('input')).forEach((input) => {
+      input.disabled = !manualEnabled
+      if (!manualEnabled) {
+        input.value = ''
+      }
+    })
+    modeToggle.classList.toggle('manual', manualEnabled)
+    
+    // Update active classes and thumb position
+    Array.from(modeToggle.querySelectorAll('.toggle-option')).forEach((label) => {
+      const input = label.querySelector('input')
+      label.classList.toggle('active', input.checked)
+    })
+    updateToggleThumb(modeToggle)
+  }
+
+  // Generic Toggle Thumb Updater
+  const updateToggleThumb = (toggleElement) => {
+    const activeLabel = toggleElement.querySelector('.toggle-option.active')
+    const thumb = toggleElement.querySelector('.toggle-thumb')
+    if (activeLabel && thumb) {
+      thumb.style.left = `${activeLabel.offsetLeft}px`
+      thumb.style.width = `${activeLabel.offsetWidth}px`
+    }
+  }
+
+  const updateVariableMethod = () => {
+    const method = document.querySelector('input[name="variableMethod"]:checked').value
+    const toggle = document.getElementById('variableMethodToggle')
+    const bindBtn = document.getElementById('bindVariablesButton')
+    const existingWrapper = document.getElementById('existingModeWrapper')
+    
+    // Update Toggle UI
+    Array.from(toggle.querySelectorAll('.toggle-option')).forEach((label) => {
+      const input = label.querySelector('input')
+      label.classList.toggle('active', input.checked)
+    })
+    updateToggleThumb(toggle)
+
+    // Toggle wrapper
+    if (existingWrapper) {
+      existingWrapper.classList.toggle('open', method === 'existing')
+    }
+    bindBtn.textContent = bindVariablesInput.checked ? 'Binding Active' : 'Bind to variables'
+  }
+
+  // Hook up variable method toggle
+  document.querySelectorAll('input[name="variableMethod"]').forEach(input => {
+    input.addEventListener('change', updateVariableMethod)
+  })
+
+  // Window resize might affect widths, so update thumbs
+  window.addEventListener('resize', () => {
+    updateToggleThumb(document.getElementById('modeToggle'))
+    updateToggleThumb(document.getElementById('systemModeToggle'))
+    updateToggleThumb(document.getElementById('variableMethodToggle'))
+  })
+
+  // Initial call
+  updateVariableMethod()
+
+  Array.from(document.querySelectorAll('input[name="mode"]')).forEach((input) => {
+    input.addEventListener('change', setMode)
+  })
+
+  baseSizeInput.addEventListener('input', updateSizeDisplay)
+  
+  // Initial render
+  renderSizePills()
+  renderManualOverrides()
+  updateSizeDisplay()
+  setMode()
+  // Initialize system mode toggle thumb
+  updateToggleThumb(document.getElementById('systemModeToggle'))
+
+  // bindPillGroup('sizeGroup', ...) is handled inside renderSizePills
+  bindPillGroup('weight', 'weightSelectAll', 'weightSelectAllPill')
+
+  const updateBindVariablesButton = () => {
+    bindVariablesButton.classList.toggle('active', bindVariablesInput.checked)
+    bindVariablesButton.textContent = bindVariablesInput.checked ? 'Binding Active' : 'Bind to variables'
+  }
+
+  bindVariablesButton.addEventListener('click', () => {
+    // Check if we are in "Existing" mode and no variables are detected
+    const method = document.querySelector('input[name="variableMethod"]:checked').value
+    if (method === 'existing' && Object.keys(sizeVariableSelections).length === 0) {
+        status.textContent = 'Please detect size variables first.'
+        status.style.color = '#b42318'
+        setTimeout(() => {
+            status.textContent = ''
+        }, 3000)
+        return
+    }
+
+    bindVariablesInput.checked = !bindVariablesInput.checked
+    updateBindVariablesButton()
+  })
+  bindVariablesInput.addEventListener('change', updateBindVariablesButton)
+  updateBindVariablesButton()
+  
+  // Details Animation Logic
+  const details = document.getElementById('advanced')
+  const summary = details.querySelector('summary')
+  const content = details.querySelector('.details-content')
+
+  summary.addEventListener('click', (e) => {
+    e.preventDefault()
+    if (details.open) {
+      // Closing
+      content.style.animation = 'slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards'
+      content.addEventListener('animationend', () => {
+        details.open = false
+        content.style.animation = ''
+      }, { once: true })
+    } else {
+      // Opening
+      details.open = true
+      content.style.animation = 'slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+    }
+  })
+
+  document.querySelectorAll('button').forEach((button) => {
+    button.addEventListener('click', () => {
+      button.classList.remove('button-clicked')
+      void button.offsetWidth
+      button.classList.add('button-clicked')
+    })
+    button.addEventListener('animationend', () => {
+      button.classList.remove('button-clicked')
+    })
+  })
+
+  const getPayload = () => {
+    const rootFolder = document.getElementById('rootFolder').value
+    const sizes = Array.from(document.querySelectorAll('input[name="sizeGroup"]:checked')).map((el) => el.value)
+    const weights = Array.from(document.querySelectorAll('input[name="weight"]:checked')).map((el) => el.value)
+    const baseSize = parseFloat(baseSizeInput.value)
+    const mode = document.querySelector('input[name="mode"]:checked').value
+    const manualSizes = {}
+    currentSizeOrder.forEach(size => {
+      const input = document.getElementById(`manual-${size}`)
+      manualSizes[size] = input && input.value ? parseFloat(input.value) : 0
+    })
+    const fontFamily = document.getElementById('fontFamily').value
+    const lineHeightVal = document.getElementById('lineHeight').value.trim()
+    const lineHeight = lineHeightVal.toLowerCase() === 'auto' ? 'Auto' : parseFloat(lineHeightVal)
+    const letterSpacingVal = document.getElementById('letterSpacing').value.trim()
+    const letterSpacing = letterSpacingVal.toLowerCase() === 'auto' ? 'Auto' : parseFloat(letterSpacingVal)
+    const variableCollection = document.getElementById('variableCollection').value
+    const variableMethod = document.querySelector('input[name="variableMethod"]:checked').value
+    const bindVariables = bindVariablesInput.checked
+
+    return {
+      rootFolder,
+      sizes,
+      baseSize,
+      mode,
+      manualSizes,
+      weights,
+      fontFamily,
+      lineHeight,
+      letterSpacing,
+      bindVariables,
+      variableCollection,
+      variableMethod,
+      sizeVariableSelections,
+      sizeVariablesActive
+    }
+  }
+
+  const resetWeights = () => {
+    weightInputs.forEach((input, index) => {
+      input.checked = defaultWeightState[index]
+      pillToggle(input.closest('.pill'), input.checked)
+    })
+    optionalWeightPills.forEach((pill) => pill.classList.add('hidden'))
+    updateSelectAllAccent('weight', document.getElementById('weightSelectAll'), document.getElementById('weightSelectAllPill'))
+  }
+
+  if (detectWeightsButton) {
+    detectWeightsButton.addEventListener('click', () => {
+      const fontFamily = document.getElementById('fontFamily').value
+      parent.postMessage({ pluginMessage: { type: 'list-font-styles', fontFamily } }, '*')
+    })
+  }
+
+  document.getElementById('generate').onclick = () => {
+    status.textContent = ''
+    const payload = getPayload()
+    
+    // Validation for Existing mode
+    if (payload.variableMethod === 'existing') {
+      if (!payload.bindVariables) {
+        status.textContent = 'Error: You must bind to variables in "Existing" mode.'
+        status.style.color = 'var(--color-danger, #ef4444)'
+        return
+      }
+      
+      const hasBoundVariables = Object.keys(payload.sizeVariableSelections).length > 0
+      if (!hasBoundVariables) {
+        status.textContent = 'Error: No variables bound. Please detect and select variables.'
+        status.style.color = 'var(--color-danger, #ef4444)'
+        return
+      }
+    }
+    
+    parent.postMessage({ pluginMessage: { type: 'generate', payload } }, '*')
+  }
+
+  const resetSizeVariables = () => {
+    sizeVariableSelections = {}
+    sizeVariableList.innerHTML = ''
+    // sizeVariableSection.classList.add('hidden') // Removed to prevent hiding
+    const wrapper = document.getElementById('detectedVariablesWrapper')
+    if (wrapper) wrapper.classList.remove('open')
+  }
+
+  detectSizeButton.onclick = () => {
+    if (sizeVariablesActive) {
+      sizeVariablesActive = false
+      detectSizeButton.classList.remove('button-active')
+      resetSizeVariables()
+      return
+    }
+    sizeVariablesActive = true
+    detectSizeButton.classList.add('button-active')
+    parent.postMessage({ pluginMessage: { type: 'detect-size-variables', payload: getPayload() } }, '*')
+  }
+
+  document.getElementById('cancel').onclick = () => {
+    parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*')
+  }
+
+  window.onmessage = (event) => {
+    const message = event.data.pluginMessage
+    console.log('UI received message:', message)
+    if (!message) return
+    if (message.type === 'error') {
+      status.textContent = message.message
+      status.style.color = '#b42318'
+    }
+    if (message.type === 'success') {
+      const generateBtn = document.getElementById('generate')
+      const originalText = generateBtn.dataset.originalText || generateBtn.textContent
+      if (!generateBtn.dataset.originalText) {
+        generateBtn.dataset.originalText = originalText
+      }
+      generateBtn.textContent = 'Variable created'
+      generateBtn.classList.add('success')
+      generateBtn.disabled = true
+      setTimeout(() => {
+        generateBtn.textContent = originalText
+        generateBtn.classList.remove('success')
+        generateBtn.disabled = false
+      }, 2000)
+    }
+    if (message.type === 'preview') {
+      status.textContent = message.message
+      status.style.color = '#111'
+    }
+    if (message.type === 'available-fonts') {
+      fontSelector.setFonts(message.fonts)
+    }
+    if (message.type === 'font-styles') {
+      weightsDetected = true
+      const btn = document.getElementById('detectWeightsBtn')
+      if (btn) {
+          btn.textContent = 'Weights Detected'
+          btn.classList.add('success')
+          setTimeout(() => {
+             btn.textContent = 'Detect Weights'
+             btn.classList.remove('success')
+          }, 2000)
+      }
+      const styles = message.styles || []
+      const weights = new Set(styles.map((s) => s.toLowerCase()))
+      const normalizeWeight = (value) => {
+        if (value === 'SemiBold') return 'semi bold'
+        if (value === 'ExtraBold') return 'extra bold'
+        if (value === 'Black') return 'black'
+        if (value === 'Thin') return 'thin'
+        if (value === 'Medium') return 'medium'
+        if (value === 'Regular') return 'regular'
+        if (value === 'Light') return 'light'
+        if (value === 'Bold') return 'bold'
+        return value.toLowerCase()
+      }
+      document.querySelectorAll('input[name="weight"]').forEach((input) => {
+        const pill = input.closest('.pill')
+        const match = normalizeWeight(input.value)
+        const available = weights.has(match)
+        pill.classList.remove('hidden')
+        pill.classList.toggle('disabled', styles.length ? !available : false)
+        input.disabled = styles.length ? !available : false
+        if (styles.length && !available) {
+          input.checked = false
+          pillToggle(pill, false)
+        }
+      })
+      status.textContent = styles.length ? `Available styles: ${styles.join(', ')}` : 'No styles found for this font.'
+      status.style.color = '#111'
+      updateSelectAllAccent('weight', document.getElementById('weightSelectAll'), document.getElementById('weightSelectAllPill'))
+    }
+    if (message.type === 'detected-size-variables') {
+      if (!sizeVariablesActive) return
+      if (message.error) {
+        sizeVariablesActive = false
+        detectSizeButton.classList.remove('button-active')
+        resetSizeVariables()
+        status.textContent = message.error
+        status.style.color = '#b42318'
+        return
+      }
+      const candidates = message.candidates || []
+      const missing = message.missing || []
+      resetSizeVariables()
+      sizeVariableSection.classList.remove('hidden')
+      const wrapper = document.getElementById('detectedVariablesWrapper')
+      if (wrapper) wrapper.classList.add('open')
+      candidates.forEach((group) => {
+        const row = document.createElement('div')
+        row.className = 'size-variable-row'
+        const label = document.createElement('label')
+        label.textContent = group.size
+        row.appendChild(label)
+        if (!group.options || group.options.length === 0) {
+          const empty = document.createElement('span')
+          empty.className = 'muted'
+          empty.textContent = 'No match'
+          row.appendChild(empty)
+        } else {
+          const select = document.createElement('select')
+          group.options.forEach((option) => {
+            const opt = document.createElement('option')
+            const valueLabel = option.value === null || option.value === undefined ? '—' : option.value
+            opt.value = option.id
+            opt.textContent = `${option.name} · ${valueLabel}`
+            select.appendChild(opt)
+          })
+          sizeVariableSelections[group.size] = group.options[0].id
+          select.addEventListener('change', () => {
+            sizeVariableSelections[group.size] = select.value
+          })
+          row.appendChild(select)
+        }
+        sizeVariableList.appendChild(row)
+      })
+      const missingText = missing.length ? ` Missing: ${missing.join(', ')}.` : ''
+      status.textContent = candidates.length
+        ? `Detected size variables.${missingText}`
+        : 'No size variables detected for this collection.'
+      status.style.color = missing.length ? '#b42318' : '#111'
+    }
+    if (message.type === 'collections') {
+      const select = document.getElementById('variableCollection')
+      select.innerHTML = ''
+      message.collections.forEach((name) => {
+        const option = document.createElement('option')
+        option.value = name
+        option.textContent = name
+        select.appendChild(option)
+      })
+      
+      // Set default selection if provided
+      if (message.defaultSelection) {
+        select.value = message.defaultSelection
+      }
+    }
+    if (message.type === 'presets-list') {
+      const presetSelect = document.getElementById('presetSelect')
+      const deletePresetBtn = document.getElementById('deletePresetBtn')
+      window.presets = message.presets || []
+      
+      const currentVal = presetSelect.value
+      presetSelect.innerHTML = '<option value="" disabled selected>Load a preset...</option>'
+      window.presets.forEach((p) => {
+        const opt = document.createElement('option')
+        opt.value = p.id
+        opt.textContent = p.name
+        presetSelect.appendChild(opt)
+      })
+      
+      if (currentVal && window.presets.some(p => p.id === currentVal)) {
+        presetSelect.value = currentVal
+        deletePresetBtn.style.display = 'inline-flex'
+      } else {
+        presetSelect.value = ""
+        deletePresetBtn.style.display = 'none'
+      }
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*')
+    }
+
+    // Shift + Arrow Up/Down for 8px increment/decrement
+    if (e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      const target = e.target
+      const isNumberInput = target.type === 'number'
+      const isSpecialInput = target.id === 'lineHeight' || target.id === 'letterSpacing'
+      
+      if (isNumberInput || isSpecialInput) {
+        e.preventDefault()
+        const currentVal = target.value.trim()
+        
+        // Handle "Auto" for special inputs
+        if (isSpecialInput && currentVal.toLowerCase() === 'auto') {
+          // If Auto, start from 0 (or 8/-8)
+          const newVal = e.key === 'ArrowUp' ? 8 : -8
+          target.value = newVal
+        } else {
+          let val = parseFloat(currentVal)
+          if (isNaN(val)) val = 0
+          
+          if (e.key === 'ArrowUp') {
+            val += 8
+          } else {
+            val -= 8
+          }
+          
+          // For baseSize, ensure it doesn't go below 1 (or min value)
+          if (target.id === 'baseSize' && val < 1) val = 1
+          
+          target.value = val
+        }
+        
+        target.dispatchEvent(new Event('input', { bubbles: true }))
+        target.dispatchEvent(new Event('change', { bubbles: true }))
+      }
+    }
+  })
+
+  const fontSelector = {
+    inputWrapper: document.getElementById('fontInputWrapper'),
+    input: document.getElementById('fontFamilyInput'),
+    chip: document.getElementById('selectedFontChip'),
+    chipText: document.querySelector('#selectedFontChip .chip-text'),
+    chipRemove: document.querySelector('#selectedFontChip .chip-remove'),
+    dropdown: document.getElementById('fontDropdown'),
+    hiddenInput: document.getElementById('fontFamily'),
+    fonts: [],
+    highlightedIndex: -1,
+    
+    init() {
+      this.input.addEventListener('input', () => this.filterFonts())
+      this.input.addEventListener('focus', () => this.filterFonts())
+      this.input.addEventListener('keydown', (e) => this.handleKeydown(e))
+      
+      document.addEventListener('click', (e) => {
+        if (!this.inputWrapper.contains(e.target) && !this.dropdown.contains(e.target)) {
+          this.hideDropdown()
+        }
+      })
+      
+      this.chipRemove.addEventListener('click', (e) => {
+        e.stopPropagation()
+        this.removeFont()
+      })
+
+      // Add click handler to input wrapper to focus input
+      this.inputWrapper.addEventListener('click', () => {
+        if (!this.chip.classList.contains('hidden')) return
+        this.input.focus()
+      })
+      
+      // Initial render
+      if (this.hiddenInput.value) {
+        this.selectFont(this.hiddenInput.value, false)
+      } else {
+        // Ensure placeholder is visible initially if no font is selected
+        this.inputWrapper.classList.remove('has-chip')
+      }
+
+      parent.postMessage({ pluginMessage: { type: 'get-available-fonts' } }, '*')
+    },
+
+    handleKeydown(e) {
+      if (e.key === 'Backspace' && this.input.value === '' && !this.chip.classList.contains('hidden')) {
+         this.removeFont()
+         return
+      }
+
+      if (!this.dropdown.classList.contains('visible')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          this.filterFonts()
+          return
+        }
+      }
+
+      const options = this.dropdown.querySelectorAll('.font-option')
+      if (options.length === 0) return
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        this.highlightedIndex = Math.min(this.highlightedIndex + 1, options.length - 1)
+        this.updateHighlight(options)
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault()
+        this.highlightedIndex = Math.max(this.highlightedIndex - 1, 0)
+        this.updateHighlight(options)
+      } else if (e.key === 'Enter') {
+        e.preventDefault()
+        if (this.highlightedIndex >= 0 && options[this.highlightedIndex]) {
+          options[this.highlightedIndex].click()
+        }
+      }
+    },
+
+    updateHighlight(options) {
+      options.forEach((opt, index) => {
+        opt.classList.toggle('selected', index === this.highlightedIndex)
+      })
+      
+      if (this.highlightedIndex >= 0 && options[this.highlightedIndex]) {
+        options[this.highlightedIndex].scrollIntoView({ block: 'nearest' })
+      }
+    },
+    
+    setFonts(fonts) {
+      this.fonts = fonts
+      this.input.placeholder = "Search font..."
+    },
+    
+    filterFonts() {
+      if (!this.chip.classList.contains('hidden')) {
+          this.hideDropdown()
+          return
+      }
+
+      const query = this.input.value.toLowerCase()
+      const matches = this.fonts
+        .filter(font => font.toLowerCase().includes(query))
+        .slice(0, 50)
+      
+      this.renderDropdown(matches)
+    },
+    
+    renderDropdown(matches) {
+      this.highlightedIndex = -1
+      this.dropdown.innerHTML = ''
+      if (matches.length === 0) {
+        this.hideDropdown()
+        return
+      }
+      
+      matches.forEach(font => {
+        const li = document.createElement('li')
+        li.className = 'font-option'
+        li.textContent = font
+        li.addEventListener('click', () => this.selectFont(font))
+        this.dropdown.appendChild(li)
+      })
+      
+      this.dropdown.classList.add('visible')
+    },
+    
+    selectFont(font, updateInput = true) {
+      this.hiddenInput.value = font
+      this.chipText.textContent = font
+      this.chip.classList.remove('hidden')
+      this.input.value = ''
+      this.inputWrapper.classList.add('has-chip') // Add class to hide placeholder
+      this.hideDropdown()
+    },
+    
+    removeFont() {
+      this.chip.classList.add('hidden')
+      this.hiddenInput.value = ''
+      this.input.focus()
+      this.inputWrapper.classList.remove('has-chip') // Remove class to show placeholder
+      this.filterFonts()
+    },
+    
+    hideDropdown() {
+      this.dropdown.classList.remove('visible')
+    }
+  }
+
+  fontSelector.init()
+  parent.postMessage({ pluginMessage: { type: 'get-collections' } }, '*')
+
+  // Preset Logic
+  const savePresetBtn = document.getElementById('savePresetBtn')
+  const deletePresetBtn = document.getElementById('deletePresetBtn')
+  const presetSelect = document.getElementById('presetSelect')
+
+  const setFormValues = (payload) => {
+    if (payload.rootFolder) document.getElementById('rootFolder').value = payload.rootFolder
+    if (payload.baseSize) {
+        const baseSizeInput = document.getElementById('baseSize')
+        baseSizeInput.value = payload.baseSize
+        baseSizeInput.dispatchEvent(new Event('input'))
+    }
+    
+    if (payload.mode) {
+        const modeInput = document.querySelector(`input[name="mode"][value="${payload.mode}"]`)
+        if (modeInput) {
+            modeInput.click()
+        }
+    }
+    
+    if (payload.manualSizes) {
+        Object.entries(payload.manualSizes).forEach(([key, val]) => {
+            const input = document.getElementById(`manual-${key}`)
+            if (input) input.value = val
+        })
+    }
+    
+    if (payload.fontFamily) {
+        fontSelector.selectFont(payload.fontFamily, true)
+    }
+    
+    if (payload.sizes) {
+        document.querySelectorAll('input[name="sizeGroup"]').forEach(el => {
+            const shouldCheck = payload.sizes.includes(el.value)
+            if (el.checked !== shouldCheck) {
+                el.click()
+            }
+        })
+    }
+    
+    if (payload.weights) {
+        document.querySelectorAll('input[name="weight"]').forEach(el => {
+            const shouldCheck = payload.weights.includes(el.value)
+            if (el.checked !== shouldCheck) {
+                el.click()
+            }
+        })
+    }
+    
+    if (payload.lineHeight) document.getElementById('lineHeight').value = payload.lineHeight
+    if (payload.letterSpacing) document.getElementById('letterSpacing').value = payload.letterSpacing
+    
+    if (typeof payload.bindVariables !== 'undefined') {
+        const bindInput = document.getElementById('bindVariables')
+        if (bindInput.checked !== payload.bindVariables) {
+            document.getElementById('bindVariablesButton').click()
+        }
+    }
+    
+    if (payload.variableCollection) {
+        document.getElementById('variableCollection').value = payload.variableCollection
+    }
+  }
+
+  if (savePresetBtn) {
+    savePresetBtn.onclick = () => {
+      const name = prompt('Preset Name:')
+      if (name) {
+          const payload = getPayload()
+          parent.postMessage({ pluginMessage: { type: 'save-preset', name, payload } }, '*')
+      }
+    }
+  }
+
+  if (deletePresetBtn && presetSelect) {
+    deletePresetBtn.onclick = () => {
+      const id = presetSelect.value
+      if (id && confirm('Delete this preset?')) {
+          parent.postMessage({ pluginMessage: { type: 'delete-preset', id } }, '*')
+      }
+    }
+  }
+
+  if (presetSelect && deletePresetBtn) {
+    presetSelect.addEventListener('change', () => {
+      const id = presetSelect.value
+      const preset = (window.presets || []).find(p => p.id === id)
+      if (preset) {
+          setFormValues(preset.payload)
+          deletePresetBtn.style.display = 'inline-flex'
+      }
+    })
+  }
+
+  parent.postMessage({ pluginMessage: { type: 'get-presets' } }, '*')
+</script>
+
+</body>
+</html>
